@@ -3,6 +3,9 @@ import sqlite3
 from pathlib import Path
 
 RAIZ = Path(__file__).parent
+ENCABEZADO_POSICIONES = "Equipo, PJ, PG, PE, PP, GF, GC, DG, Pts"
+SEPARADOR_COLUMNAS = ", "
+SALTO_LINEA = "\n"
 
 
 def cargar(ruta_csv=RAIZ / "data" / "partidos.csv"):
@@ -37,6 +40,21 @@ def goles_por_fecha(base):
     return consultar(base, "goles_por_fecha")
 
 
+def posiciones(base: sqlite3.Connection) -> list[tuple[str, int, int, int, int, int, int, int, int]]:
+    """Devuelve las posiciones ordenadas del torneo."""
+    return consultar(base, "posiciones")
+
+
+def formatear_posiciones(
+    filas: list[tuple[str, int, int, int, int, int, int, int, int]],
+) -> str:
+    """Formatea el encabezado y las filas de la tabla."""
+    filas_formateadas = [SEPARADOR_COLUMNAS.join(map(str, fila)) for fila in filas]
+    return SALTO_LINEA.join([ENCABEZADO_POSICIONES, *filas_formateadas])
+
+
 if __name__ == "__main__":
-    for fecha, goles in goles_por_fecha(cargar()):
+    base = cargar()
+    for fecha, goles in goles_por_fecha(base):
         print(f"Fecha {fecha}: {goles} goles")
+    print(formatear_posiciones(posiciones(base)))

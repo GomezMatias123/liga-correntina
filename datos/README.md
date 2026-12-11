@@ -10,3 +10,7 @@
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `python liga.py`
+
+La tabla usa puntaje 3/1/0, excluye partidos sin jugar y ordena por puntos, diferencia de gol, goles a favor y equipo. El comando conserva el resumen de goles y agrega la tabla.
+
+Pruebas: `python -m pytest -m "not e2e"` y `python -m pytest -m e2e`.
